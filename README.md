@@ -22,3 +22,10 @@ this repository's short-lived `GITHUB_TOKEN`.
 
 No personal access token, GitHub App private key, or cross-repository write
 secret is required.
+
+GitHub automatically disables scheduled workflows in inactive public repositories
+after 60 days. If the formula is unchanged and the last commit is at least 30
+days old, the updater pushes an empty keepalive commit. Normal release updates
+reset the inactivity interval, and otherwise the updater makes no commits.
+
+If the workflow is disabled, enable it in the Actions tab and run it manually.
